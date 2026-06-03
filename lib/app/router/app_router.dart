@@ -1,5 +1,9 @@
+import 'package:connect_b/features/admin/presentation/pages/admin_dashboard_page.dart';
+import 'package:connect_b/features/admin/presentation/pages/create_announcement_page.dart';
+import 'package:connect_b/features/admin/presentation/pages/create_job_page.dart';
 import 'package:connect_b/features/auth/presentation/pages/login_page.dart';
 import 'package:connect_b/features/auth/presentation/pages/signup_page.dart';
+import 'package:connect_b/features/chat/presentation/pages/conversation_page.dart';
 import 'package:connect_b/features/home/presentation/pages/home_page.dart';
 import 'package:connect_b/features/profile/presentation/pages/profile_edit_page.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +15,10 @@ class AppRoutes {
   static const String signUp = '/signup';
   static const String home = '/home';
   static const String profileEdit = '/profile/edit';
+  static const String adminDashboard = '/admin';
+  static const String adminCreateAnnouncement = '/admin/announcement/edit';
+  static const String adminCreateJob = '/admin/job/edit';
+  static const String conversation = '/chat/conversation';
 }
 
 class AppRouter {
@@ -36,6 +44,26 @@ class AppRouter {
       case AppRoutes.profileEdit:
         return MaterialPageRoute<bool?>(
           builder: (_) => const ProfileEditPage(),
+          settings: settings,
+        );
+      case AppRoutes.adminDashboard:
+        return MaterialPageRoute<void>(
+          builder: (_) => const AdminDashboardPage(),
+          settings: settings,
+        );
+      case AppRoutes.adminCreateAnnouncement:
+        return MaterialPageRoute<bool?>(
+          builder: (_) => const CreateAnnouncementPage(),
+          settings: settings,
+        );
+      case AppRoutes.adminCreateJob:
+        return MaterialPageRoute<bool?>(
+          builder: (_) => const CreateJobPage(),
+          settings: settings,
+        );
+      case AppRoutes.conversation:
+        return MaterialPageRoute<void>(
+          builder: (_) => const ConversationPage(),
           settings: settings,
         );
       default:
