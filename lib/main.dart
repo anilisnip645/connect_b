@@ -43,7 +43,7 @@ class ConnectBApp extends StatelessWidget {
       title: 'BAUST Connect',
       theme: AppTheme.light,
       navigatorKey: NavigationService.instance.navigatorKey,
-      initialRoute: hasSession ? AppRoutes.signUp : AppRoutes.login,
+      initialRoute: hasSession ? AppRoutes.home : AppRoutes.login,
       onGenerateRoute: AppRouter.onGenerateRoute,
     );
   }

@@ -1,3 +1,6 @@
+import 'package:connect_b/features/auth/presentation/pages/login_page.dart';
+import 'package:connect_b/features/auth/presentation/pages/signup_page.dart';
+import 'package:connect_b/features/profile/presentation/pages/profile_edit_page.dart';
 import 'package:flutter/material.dart';
 
 class AppRoutes {
@@ -5,6 +8,8 @@ class AppRoutes {
 
   static const String login = '/login';
   static const String signUp = '/signup';
+  static const String home = '/home';
+  static const String profileEdit = '/profile/edit';
 }
 
 class AppRouter {
@@ -14,12 +19,22 @@ class AppRouter {
     switch (settings.name) {
       case AppRoutes.login:
         return MaterialPageRoute<void>(
-          builder: (_) => const _ScaffoldPage(),
+          builder: (_) => const LoginPage(),
           settings: settings,
         );
       case AppRoutes.signUp:
         return MaterialPageRoute<void>(
-          builder: (_) => const _ScaffoldPage(),
+          builder: (_) => const SignUpPage(),
+          settings: settings,
+        );
+      case AppRoutes.home:
+        return MaterialPageRoute<void>(
+          builder: (_) => const _HomePlaceholder(),
+          settings: settings,
+        );
+      case AppRoutes.profileEdit:
+        return MaterialPageRoute<bool?>(
+          builder: (_) => const ProfileEditPage(),
           settings: settings,
         );
       default:
@@ -31,24 +46,14 @@ class AppRouter {
   }
 }
 
-class _ScaffoldPage extends StatelessWidget {
-  const _ScaffoldPage();
+class _HomePlaceholder extends StatelessWidget {
+  const _HomePlaceholder();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.school, size: 64, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 16),
-            Text('BAUST Connect', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 8),
-            Text('Coming Soon', style: Theme.of(context).textTheme.bodyLarge),
-          ],
-        ),
-      ),
+      appBar: AppBar(title: const Text('BAUST Connect')),
+      body: const Center(child: Text('Dashboard coming soon')),
     );
   }
 }
