@@ -1,5 +1,6 @@
 import 'package:connect_b/features/auth/presentation/pages/login_page.dart';
 import 'package:connect_b/features/auth/presentation/pages/signup_page.dart';
+import 'package:connect_b/features/home/presentation/pages/home_page.dart';
 import 'package:connect_b/features/profile/presentation/pages/profile_edit_page.dart';
 import 'package:flutter/material.dart';
 
@@ -29,7 +30,7 @@ class AppRouter {
         );
       case AppRoutes.home:
         return MaterialPageRoute<void>(
-          builder: (_) => const _HomePlaceholder(),
+          builder: (_) => const HomePage(),
           settings: settings,
         );
       case AppRoutes.profileEdit:
@@ -43,18 +44,6 @@ class AppRouter {
           settings: settings,
         );
     }
-  }
-}
-
-class _HomePlaceholder extends StatelessWidget {
-  const _HomePlaceholder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('BAUST Connect')),
-      body: const Center(child: Text('Dashboard coming soon')),
-    );
   }
 }
 
